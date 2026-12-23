@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>GastroDetect</title>
+<meta name="claude:search" content="Сайт школьного проекта GastroDetect: прибор с девятью газовыми датчиками, который изучает выдох. Прокрутка ведёт камеру по 3D-сценам: желудок и прибор, полёт внутри трубки, прибор по слоям, симуляция замера, версия 2.0. Scroll-driven 3D product story, breath analyzer, landing page, Russian, Kazakh, English.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="GastroDetect: прибор с девятью датчиками, который изучает выдох, чтобы помочь раньше находить рак желудка. Проект школьников из Жезказгана.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Gastro Display";src:url(GastroDisplay.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{color-scheme:light;--ink:#143a3e;--coral:#d9604a;--mint:#2f8f82;--paper:#fffaf5;--edge:max(5vw,20px);--safe:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:#e9efe4;-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:500 17px/1.5 Geologica,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Gastro Display",Impact,"Arial Narrow",sans-serif;font-weight:900;line-height:.9;letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(50px,7.6vw,136px)}
+p{max-width:34em}
+a{color:inherit}
+button{font:600 17px/1.2 Geologica,Arial,sans-serif;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+#sky,#gl,#wire{position:fixed;inset:0;width:100%;height:100%}
+#sky{z-index:-3}#gl{z-index:-2;display:block}#wire{z-index:-1;pointer-events:none}
+#wire path{fill:none;stroke:var(--ink);stroke-width:1.6}#wire circle{fill:var(--coral);stroke:#fff;stroke-width:2.5}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;gap:8px 26px;padding:calc(16px + env(safe-area-inset-top,0px)) var(--edge) 10px}
+header b{font-weight:700;font-size:18px;margin-right:auto}
+header nav{display:contents}header a{text-decoration:none;font-size:15px;font-weight:600;padding:12px 0}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex}.lang button{min-width:44px;min-height:44px;font-size:15px;opacity:.6}.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+section{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+.txt{position:absolute;display:grid;gap:clamp(14px,1.8vw,26px);justify-items:start}
+.l{left:var(--edge);top:50%;transform:translateY(-50%);width:min(40vw,640px)}
+.r{right:var(--edge);top:50%;transform:translateY(-50%);width:min(36vw,560px)}
+.src{font-size:14px;line-height:1.45;opacity:.85}
+.lead,.src{text-wrap:pretty}.lead{font-size:clamp(19px,1.75vw,28px);line-height:1.32;font-weight:600}
+.btn{min-height:54px;padding:14px 26px;border-radius:27px;background:var(--ink);color:#fff;transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+.btn:active{transform:scale(.97)}.btn.c{background:var(--coral);color:#fff}.btn.c,.btn{font-weight:700}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+ol,ul{list-style:none;padding:0}
+.w{display:inline-block;overflow:clip;overflow-clip-margin:.12em;vertical-align:top}.w>i{display:inline-block;font-style:normal}
+
+#hero{height:170vh}
+#hero h1{position:absolute;left:var(--edge);right:var(--edge);top:clamp(84px,12svh,132px);font-size:min(18.1vw,66svh);line-height:.8;white-space:nowrap}
+#hero .sub{position:absolute;left:var(--edge);bottom:calc(5svh + var(--safe));width:min(30em,34vw);display:grid;gap:16px}
+#load{height:5px;width:min(240px,60vw);border-radius:3px;background:#143a3e22;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--coral)}
+#load.done{display:none}
+.hint{font-size:15px;font-weight:600}
+
+#problem{height:300vh}
+#problem .txt{left:var(--edge);right:var(--edge);top:13svh;grid-template-columns:auto minmax(0,1fr);gap:4px 4vw;align-items:center}
+#problem .num{font-size:min(21vw,40svh);line-height:.84;grid-row:1/3}
+#problem .lead{align-self:end}#problem .lead+p{align-self:start}
+#problem .src{position:absolute;left:var(--edge);bottom:calc(3svh + var(--safe))}
+#survival{height:300vh}
+#survival h2{font-size:min(17vw,40svh)}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tags div{position:absolute;top:0;left:0;text-align:center;width:170px;margin-left:-85px}
+.tags .num{font-size:clamp(38px,5vw,84px)}.tags span{font-weight:600}
+#dive{height:560vh}
+#dive .cap{position:absolute;left:var(--edge);bottom:calc(8svh + var(--safe));width:min(46vw,640px);display:grid;gap:12px;opacity:0;visibility:hidden}
+#dive .cap{padding:26px 32px 28px;border-radius:36px;background:#fffaf5eb}#dive .cap h2{font-size:clamp(44px,5.6vw,100px)}#dive .cap p{font-size:clamp(17px,1.4vw,21px);font-weight:600}
+#explode{height:460vh}#v2{height:380vh}#path{height:420vh}
+.steps{display:grid;gap:2px;width:100%}
+.steps li{display:grid;grid-template-columns:1.25em minmax(0,1fr);gap:0 14px;padding:10px 0;opacity:.42;transition:opacity .3s}
+.steps li.on{opacity:1}
+.steps .num{font-size:40px;color:var(--coral);grid-row:1/3}
+.steps b{font-size:clamp(18px,1.5vw,23px);font-weight:700;line-height:1.25}
+.steps span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.7,.2,1);font-size:16px;line-height:1.4}
+.steps span>em{font-style:normal;overflow:hidden}.steps li.on span{grid-template-rows:1fr}
+#explode h2,#path h2{font-size:clamp(46px,6.2vw,108px)}
+#try{height:220vh}
+#bars{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;width:100%;height:clamp(110px,20svh,190px)}
+#bars div{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px;text-align:center;font-size:13px;font-weight:600}
+#bars u{display:flex;align-items:flex-end;border-radius:10px;background:#143a3e14;overflow:hidden;text-decoration:none}
+#bars i{display:block;width:100%;height:4%;background:var(--mint);border-radius:10px}
+#try.odd #bars i{background:var(--coral)}
+#state{font-size:20px;font-weight:700;min-height:1.5em}
+#science{height:300vh}
+#science .top{left:var(--edge);right:var(--edge);top:13svh;gap:14px}
+#science h2{font-size:clamp(42px,6vw,112px)}
+#science .duo{position:absolute;left:var(--edge);right:var(--edge);bottom:calc(8svh + var(--safe));display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4vw}
+#science .num{font-size:clamp(56px,8.4vw,150px);text-transform:none}
+#science .src{position:absolute;left:var(--edge);bottom:calc(2.4svh + var(--safe))}
+#built{padding:16svh var(--edge) 22svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:center;min-height:130vh}
+#built figure{perspective:1200px}#built img{display:block;width:100%;border-radius:clamp(24px,3vw,56px);box-shadow:0 40px 80px #143a3e33}
+#built figcaption{margin-top:16px}
+#built ul{width:100%;margin-top:30px}#built li{padding:16px 0;border-top:2px solid #143a3e26;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px}#built li b{font-weight:700;font-size:20px}
+#built h2{font-size:clamp(64px,9vw,164px)}
+#path .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#path .txt{left:var(--edge);right:var(--edge);top:12svh}
+#path .bot{position:absolute;left:var(--edge);right:var(--edge);bottom:calc(6svh + var(--safe))}
+#path .steps li{grid-template-columns:minmax(0,1fr)}#path .steps .num{display:none}
+#money{position:relative;padding:12vh var(--edge);background:var(--ink);color:var(--paper)}
+#money h2{font-size:clamp(46px,7.4vw,132px);max-width:12em}
+#money .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:8vh}
+#money .num{font-size:clamp(42px,4.4vw,76px);text-transform:none;margin-bottom:14px}
+#team{background:var(--paper);padding:12vh var(--edge) 9vh;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:8vh 6vw}
+#team h2{font-size:clamp(50px,6vw,104px);margin-bottom:26px}
+#team dl>div{padding:18px 0;border-top:2px solid #143a3e22}#team dt{font-size:clamp(21px,1.9vw,28px);font-weight:700}#team dd{margin:4px 0 0}
+details{border-top:2px solid #143a3e22}summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1;color:var(--coral)}details[open] summary::after{content:"–"}details p{padding:0 0 20px}
+#contact{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px}
+#contact .num{font-size:clamp(44px,6.6vw,116px);text-transform:none;overflow-wrap:anywhere}
+#qr{width:132px;height:132px}#qr svg{width:100%;height:100%;display:block}
+footer{background:var(--paper);padding:26px var(--edge) calc(30px + var(--safe));font-size:14px}footer p{max-width:70em}
+#tour{position:fixed;z-index:6;right:var(--edge);bottom:calc(20px + var(--safe));min-height:46px;padding:10px 20px;border-radius:23px;background:#fffaf5e8;font-size:15px;box-shadow:0 6px 24px #143a3e2b}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ header nav{display:none}
+ .l,.r{left:var(--edge);right:var(--edge);top:auto;bottom:calc(36px + var(--safe));transform:none;width:auto}
+ #hero h1{font-size:18.1vw;top:84px}#hero .sub{width:auto;right:var(--edge);bottom:calc(84px + var(--safe))}
+ #problem .txt{grid-template-columns:minmax(0,1fr);top:82px;gap:10px}#problem .num{font-size:35vw;grid-row:auto}
+ #problem .src{bottom:calc(22px + var(--safe));right:var(--edge)}
+ #survival h2{font-size:24vw}#survival .txt{top:80px;bottom:auto;gap:4px}#survival .src{display:none}
+ .tags .num{font-size:9vw}.tags div{width:24vw;margin-left:-12vw;font-size:13px}
+ #dive .cap{width:auto;right:var(--edge);bottom:calc(90px + var(--safe))}
+ h2,#explode h2,#path h2{font-size:clamp(42px,12.5vw,92px)}
+ .steps li{padding:5px 0}.steps li:not(.on){display:none}.steps .num{font-size:52px}.steps b{font-size:21px}
+ #path .steps{grid-template-columns:minmax(0,1fr)}#path .txt{top:80px}#path .bot{bottom:calc(40px + var(--safe))}
+ #science h2{font-size:12vw}#science .top{top:80px}#science .duo{bottom:calc(60px + var(--safe));grid-template-columns:1fr 1fr}#science .src{bottom:calc(20px + var(--safe))}
+ #science .num{font-size:15vw}#bars{height:12svh;gap:5px}
+ #try [data-i=t1]{display:none}#try .btn{min-height:48px;padding:10px 18px}#try .txt{gap:10px;bottom:calc(22px + var(--safe))}#science .lead,#survival .lead{font-size:17px}#built,#money .g,#team{grid-template-columns:minmax(0,1fr)}#built{min-height:0;padding-block:14vh}
+ .row .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="wire" aria-hidden="true"><path/><circle r="7"/></svg>
+
+<header>
+  <b>GastroDetect</b>
+  <nav aria-label="Разделы"><a href="#explode" data-i="n1" class="nav">Как работает</a><a href="#try" data-i="n2" class="nav">Симуляция</a><a href="#v2" data-i="n3" class="nav">Версия 2.0</a><a href="#team" data-i="n4" class="nav">Команда</a></nav>
+  <div class="lang" role="group" aria-label="Язык"><button data-l="ru" aria-pressed="true">RU</button><button data-l="kk" aria-pressed="false">KZ</button><button data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main>
+<section id="hero"><div class="pin">
+  <h1>GastroDetect</h1>
+  <div class="sub"><p class="lead" data-i="h1">Идея: проверять желудок по одному выдоху. Без зонда и иглы.</p><div id="load"><i></i></div><p class="hint" data-i="h2">Листайте вниз: вы пройдёте путь выдоха.</p></div>
+</div></section>
+
+<section id="problem"><div class="pin">
+  <div class="txt"><p class="num" id="pc">57,8%</p><p class="lead" data-i="p1">случаев рака желудка в Казахстане находят на&nbsp;III&nbsp;и&nbsp;IV&nbsp;стадии</p><p data-i="p2">Перед вами сто желудков. Розовые нашли поздно.</p></div>
+  <p class="src" data-i="p3">33 992 пациента, 2012–2023. Rakhmankulova et al., Frontiers in Oncology, 2025</p>
+</div></section>
+
+<section id="survival"><div class="pin">
+  <div class="txt l"><p class="lead" data-i="s1">Доля людей, которые живы через</p><h2 class="num" data-i="s2">5 лет</h2><p class="lead" data-i="s3">после диагноза. Полная трубка это 100%.</p><p class="src" data-i="s4">Казахстан, 2012–2023. Rakhmankulova et al., 2025</p></div>
+  <div class="tags" id="tags"></div>
+</div></section>
+
+<section id="dive"><div class="pin">
+  <div class="cap"><h2 data-i="d1">Теперь вы выдох</h2><p data-i="d1p">Человек дышит в трубку, и вы летите вместе с воздухом.</p></div>
+  <div class="cap"><h2 data-i="d2">Клапан</h2><p data-i="d2p">Пускает воздух только внутрь. Назад к человеку он не вернётся.</p></div>
+  <div class="cap"><h2 data-i="d3">Девять датчиков</h2><p data-i="d3p">Каждый реагирует на свои газы. Вместе они дают отпечаток выдоха.</p></div>
+</div></section>
+
+<section id="explode"><div class="pin"><div class="txt l"><h2 data-i="e0">Что внутри</h2><ol class="steps" id="eSteps"></ol></div></div></section>
+
+<section id="try"><div class="pin"><div class="txt r">
+  <h2 data-i="t0">Подуйте</h2><p data-i="t1">Выберите выдох и смотрите, как отвечают датчики.</p>
+  <div class="row"><button class="btn" id="b0" data-i="t2">Обычный профиль</button><button class="btn c" id="b1" data-i="t3">Профиль с отклонением</button></div>
+  <p id="state" aria-live="polite" data-i="t5">Датчики MQ, от MQ-2 до MQ-135</p><div id="bars"></div>
+  <p class="src" data-i="t4">Учебная симуляция на придуманных данных. Измерения на приборе ещё впереди, сайт не ставит диагноз.</p>
+</div></div></section>
+
+<section id="science"><div class="pin">
+  <div class="txt top"><h2 data-i="c0">Рак желудка уже узнавали по выдоху</h2><p class="lead" data-i="c1">Пекин, 2018 год. «Электронный нос» с тремя датчиками проверил 44 человека. Мы строим прибор на том же принципе.</p></div>
+  <div class="duo"><div><p class="num" data-i="c2">13 из 16</p><p data-i="c3">больных определил верно</p></div><div><p class="num" data-i="c4">20 из 28</p><p data-i="c5">здоровых определил верно</p></div></div>
+  <p class="src">Schuermans et al., Surgical Innovation, 2018</p>
+</div></section>
+
+<section id="built">
+  <div><h2 data-i="b0t">Уже собран</h2><ul><li><b data-i="b1">Экран</b><span data-i="b1p">включается и работает</span></li><li><b data-i="b2">9 датчиков</b><span data-i="b2p">все дают значения</span></li><li><b data-i="b3">Насос</b><span data-i="b3p">качает воздух</span></li><li><b>212 × 135 × 72 мм</b><span data-i="b4p">размеры корпуса</span></li><li><b>50 000 ₸</b><span data-i="b5p">стоили все детали</span></li></ul></div>
+  <figure><img src="photo.jpg" width="1130" height="860" alt="Собранный прибор GastroDetect на столе: белый корпус, экран, серая камера с датчиками, трубка с красным клапаном"><figcaption class="lead" data-i="b6">1 место на Pizza Pitch by Ulytau Hub, октябрь 2026 года, 15 проектов.</figcaption></figure>
+</section>
+
+<section id="v2"><div class="pin"><div class="txt l"><h2 data-i="v0">Версия 2.0</h2><p data-i="v1">Проект будущего прибора. С ним врачу будет удобно работать каждый день.</p><ol class="steps" id="vSteps"></ol></div></div></section>
+
+<section id="path"><div class="pin"><div class="txt"><h2 data-i="r0">Путь до клиники</h2></div><div class="bot"><ol class="steps" id="rSteps"></ol></div></div></section>
+
+<section id="money">
+  <h2 data-i="m0">Прибор один раз, мундштуки постоянно</h2>
+  <div class="g"><div><p class="num" data-i="m1">Кто покупает</p><p data-i="m1p">Поликлиники, сельские медпункты, центры профосмотров.</p></div><div><p class="num" data-i="m2">За что платят</p><p data-i="m2p">За прибор, потом за мундштуки и замену датчиков.</p></div><div><p class="num" data-i="m3">2 млн ₸</p><p data-i="m3p">Нужны на клиническое исследование и версию 2.0.</p></div></div>
+</section>
+
+<section id="team">
+  <div><h2 data-i="k0">Команда</h2><dl><div><dt>Саян Нурланов</dt><dd data-i="k1">Идея, исследование, данные</dd></div><div><dt>Тәжібек Әмір</dt><dd data-i="k2">Электроника, сборка, прошивка</dd></div><div><dt>Әбікен Әліби</dt><dd data-i="k3">Сайт</dd></div><div><dt>Үміт Андас</dt><dd data-i="k4">Научный руководитель</dd></div></dl></div>
+  <div><h2 data-i="q0">Вопросы</h2><div id="faq"></div></div>
+  <div id="contact"><div id="qr" role="img" aria-label="QR-код сайта"></div><div><p class="lead" data-i="k5">Ищем лабораторию и клинику. Напишите нам в Telegram:</p><a class="num" href="https://t.me/koiboldy">@koiboldy</a></div></div>
+</section>
+</main>
+<footer><p data-i="f0">Исследовательский прототип школьной команды из Жезказгана. Не медицинское изделие, не ставит диагноз и не заменяет эндоскопию. При симптомах обратитесь к врачу.</p></footer>
+<button id="tour" data-i="tour">Показать за 60 секунд</button>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="text.js"></script>
+<script src="data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
